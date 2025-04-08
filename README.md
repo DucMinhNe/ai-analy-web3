@@ -180,3 +180,5 @@ Open-source Web3 AI market intelligence toolkit with Ollama, OpenRouter, and Ope
 ## Disclaimer
 
 AI-Analy Web3 is a research and developer tool. It does not provide financial advice, trading recommendations, or guarantees about market behavior.
+
+Tested locally on macOS / Ubuntu.
