@@ -213,3 +213,7 @@ AI-Analy Web3 keeps the logic inspectable. The scoring model is readable, the pr
 AI-Analy Web3 is a research and developer tool. It does not provide financial advice, trading recommendations, or guarantees about market behavior.
 
 Tested locally on macOS / Ubuntu.
+
+## License
+
+Released under the [MIT License](LICENSE).
