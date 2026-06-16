@@ -160,7 +160,11 @@ def call_openai_compatible(prompt, provider, model):
         },
         headers={"Authorization": f"Bearer {key}"},
     )
-    return response.get("choices", [{}])[0].get("message", {}).get("content", "").strip()
+    choices = response.get("choices") or []
+    if not choices:
+        message = response.get("error", {}).get("message") if isinstance(response.get("error"), dict) else None
+        raise ProviderError(message or f"{provider} returned no choices.")
+    return choices[0].get("message", {}).get("content", "").strip()
 
 
 def generate_memo(results, provider, model):
