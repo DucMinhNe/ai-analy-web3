@@ -174,11 +174,18 @@ def generate_memo(results, provider, model):
     raise ProviderError(f"Unsupported provider: {provider}")
 
 
+def positive_int(value):
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError(f"must be a positive integer, got {value}")
+    return number
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description="Run AI-Analy Web3 market intelligence demo.")
     parser.add_argument("--provider", choices=["mock", "ollama", "openrouter", "openai"], default="mock")
     parser.add_argument("--model", help="Model name for Ollama, OpenRouter, or OpenAI.")
-    parser.add_argument("--limit", type=int, default=5, help="Number of ranked assets to show.")
+    parser.add_argument("--limit", type=positive_int, default=5, help="Number of ranked assets to show.")
     parser.add_argument("--json", action="store_true", help="Print structured JSON instead of a text report.")
     return parser.parse_args()
 
