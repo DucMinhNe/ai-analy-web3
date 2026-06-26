@@ -2,6 +2,7 @@ import argparse
 import csv
 import json
 import os
+import socket
 import sys
 import urllib.error
 import urllib.request
@@ -108,6 +109,8 @@ def post_json(url, payload, headers=None, timeout=60):
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return json.loads(response.read().decode("utf-8"))
+    except (socket.timeout, TimeoutError) as error:
+        raise ProviderError(f"Provider request timed out after {timeout}s.") from error
     except urllib.error.URLError as error:
         raise ProviderError(f"Provider request failed: {error}") from error
     except json.JSONDecodeError as error:
